@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Prabhav Gupta — Global Rewards &amp; Executive Compensation</title>
+  <meta name="description" content="Prabhav Gupta is a Global Rewards & Executive Compensation leader based in Basel, specializing in job architecture, equity programs, and compensation automation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & COLOR SYSTEM
+       Hero & Footer are always dark (#050808).
+       Body adapts to light/dark preference automatically.
+       ===================================================================== */
+    :root {
+      /* Fixed dark tokens for Hero & Footer */
+      --hero-bg: #050808;
+      --hero-surface: #0e1414;
+      --hero-text: #eef6f5;
+      --hero-muted: #9eb3b0;
+      --hero-teal: #2dd4bf;
+      --hero-orange: #ff9140;
+      --hero-orange-ink: #050808;
+      --hero-border: #1e2a29;
+
+      /* Adaptive body tokens (Light mode default) */
+      --bg: #f5faf9;
+      --surface: #ffffff;
+      --surface-alt: #ebf4f2;
+      --text: #0f1a19;
+      --text-muted: #465a58;
+      --teal: #0c6e66;
+      --teal-soft: #d9eeeb;
+      --orange: #c4550a;
+      --orange-ink: #ffffff;
+      --border: #cfe0dd;
+
+      /* Typography */
+      --font-display: 'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      /* Layout */
+      --container: 1080px;
+      --measure: 70ch;
+      --radius: 6px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #070b0b;
+        --surface: #0f1616;
+        --surface-alt: #131c1c;
+        --text: #e8f1f0;
+        --text-muted: #9eb3b0;
+        --teal: #2dd4bf;
+        --teal-soft: rgba(45, 212, 191, 0.12);
+        --orange: #ff9140;
+        --orange-ink: #050808;
+        --border: #1e2d2b;
+      }
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Accessible Focus */
+    :focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--hero-orange);
+      color: var(--hero-orange-ink);
+      padding: 0.6rem 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius);
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-left: max(1.25rem, env(safe-area-inset-left));
+      padding-right: max(1.25rem, env(safe-area-inset-right));
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--teal);
+    }
+
+    p {
+      margin: 0 0 1rem;
+      max-width: var(--measure);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    /* =====================================================================
+       BUTTONS
+       ===================================================================== */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.35rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      border-radius: var(--radius);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--hero-orange);
+      color: var(--hero-orange-ink);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--hero-text);
+      border-color: var(--hero-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--hero-teal);
+      color: var(--hero-teal);
+    }
+
+    .btn[hidden] {
+      display: none !important;
+    }
+
+    /* Body-context buttons (light/dark adaptive) */
+    .btn-body-secondary {
+      background-color: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-body-secondary:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    /* =====================================================================
+       HERO (Always Black #050808)
+       ===================================================================== */
+    .hero {
+      background-color: var(--hero-bg);
+      color: var(--hero-text);
+      padding-top: max(1.5rem, env(safe-area-inset-top));
+      padding-bottom: clamp(3.5rem, 8vw, 5.5rem);
+      border-bottom: 1px solid var(--hero-border);
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .nav-brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--hero-text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--hero-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--hero-teal);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--hero-orange);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      color: var(--hero-teal);
+      font-size: clamp(2.5rem, 6vw, 4.25rem);
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      font-weight: 600;
+      color: var(--hero-text);
+      letter-spacing: -0.015em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-bio {
+      color: var(--hero-muted);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      max-width: 58ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-photo {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--hero-teal);
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .hero-photo[hidden] {
+      display: none !important;
+    }
+
+    /* Animated Pay Range Bars */
+    .pay-ranges {
+      background-color: var(--hero-surface);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .pay-ranges-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--hero-muted);
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pay-ranges-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--hero-orange);
+      font-size: 0.72rem;
+    }
+
+    .pay-ranges-legend::before {
+      content: "";
+      display: inline-block;
+      width: 3px;
+      height: 10px;
+      background-color: var(--hero-orange);
+      border-radius: 1px;
+    }
+
+    .range-row {
+      margin-bottom: 1.15rem;
+    }
+
+    .range-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .range-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--hero-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .range-track {
+      position: relative;
+      height: 10px;
+      width: 100%;
+      background-color: #162120;
+      border-radius: 2px;
+      overflow: visible;
+    }
+
+    .range-bar {
+      position: absolute;
+      top: 0;
+      left: var(--bar-start, 0%);
+      height: 100%;
+      width: var(--bar-width, 50%);
+      background-color: var(--hero-teal);
+      border-radius: 2px;
+      transform-origin: left center;
+      transform: scaleX(0);
+      opacity: 0.88;
+      animation: growBar 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--bar-delay, 0ms);
+    }
+
+    .range-mid {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      left: 50%;
+      width: 3px;
+      background-color: var(--hero-orange);
+      border-radius: 1px;
+      transform: translateX(-50%);
+    }
+
+    @keyframes growBar {
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .range-bar {
+        animation: none;
+        transform: scaleX(1);
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* =====================================================================
+       SECTIONS
+       ===================================================================== */
+    .section {
+      padding-block: clamp(3.25rem, 6vw, 4.75rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 2.25rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* 2. Results at a Glance */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.75rem 2rem;
+    }
+
+    .stat-item {
+      border-top: 2px solid var(--border);
+      padding-top: 1.1rem;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4.5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--orange);
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      max-width: 26ch;
+    }
+
+    /* 3. Selected Work */
+    .work-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-row {
+      padding-block: 1.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .work-row:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .work-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+      color: var(--teal);
+    }
+
+    .car-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem 2rem;
+    }
+
+    @media (min-width: 780px) {
+      .car-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .car-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--orange);
+      margin-bottom: 0.3rem;
+    }
+
+    .car-col p {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* 4. Perspectives */
+    .perspectives-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 720px) {
+      .perspectives-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .article-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .article-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.65rem;
+      color: var(--teal);
+    }
+
+    .article-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .article-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--teal);
+      background-color: var(--teal-soft);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .card-action {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--orange);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .card-action:hover {
+      opacity: 0.8;
+    }
+
+    .topics-note {
+      margin-top: 2rem;
+      padding: 1.25rem 1.5rem;
+      background-color: var(--surface-alt);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .topics-note strong {
+      color: var(--text);
+    }
+
+    /* Reading View (In-page Modal) */
+    .reader-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg);
+      z-index: 200;
+      overflow-y: auto;
+      padding: max(2rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(4rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+    }
+
+    .reader-overlay[hidden] {
+      display: none !important;
+    }
+
+    .reader-inner {
+      max-width: 65ch;
+      margin-inline: auto;
+    }
+
+    .reader-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--teal);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.5rem 0.95rem;
+      cursor: pointer;
+      margin-bottom: 2.25rem;
+    }
+
+    .reader-back:hover {
+      border-color: var(--teal);
+    }
+
+    .reader-title {
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      margin-bottom: 0.75rem;
+      color: var(--teal);
+    }
+
+    .reader-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reader-body {
+      font-size: 1.125rem;
+      line-height: 1.78;
+      color: var(--text);
+    }
+
+    .reader-body h2,
+    .reader-body h3 {
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .reader-body p,
+    .reader-body ul,
+    .reader-body ol,
+    .reader-body blockquote {
+      margin-bottom: 1.25rem;
+      max-width: 65ch;
+    }
+
+    .reader-body blockquote {
+      margin-left: 0;
+      padding-left: 1.25rem;
+      border-left: 3px solid var(--orange);
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .reader-body ul,
+    .reader-body ol {
+      padding-left: 1.4rem;
+    }
+
+    .reader-body li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* 5. Experience */
+    .exp-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem 2.5rem;
+      padding-block: 1.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .exp-item:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 720px) {
+      .exp-item {
+        grid-template-columns: 240px 1fr;
+      }
+    }
+
+    .exp-dates {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--orange);
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-location {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .exp-role {
+      font-size: 1.2rem;
+      color: var(--teal);
+      margin-bottom: 0.15rem;
+    }
+
+    .exp-company {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+    }
+
+    .exp-bullets {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--text);
+    }
+
+    .exp-bullets li {
+      margin-bottom: 0.45rem;
+      max-width: 68ch;
+      font-size: 0.96rem;
+    }
+
+    .exp-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 6. Expertise & Credentials */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .chip {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--teal);
+      background-color: var(--teal-soft);
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius);
+    }
+
+    .cred-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 720px) {
+      .cred-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .cred-block h3 {
+      font-size: 0.8rem;
+      font-family: var(--font-body);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--orange);
+      margin-bottom: 0.75rem;
+    }
+
+    .cred-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .cred-list li {
+      margin-bottom: 0.65rem;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .cred-sub {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* 7. Contact Footer (Always Black #050808) */
+    .footer {
+      background-color: var(--hero-bg);
+      color: var(--hero-text);
+      padding-top: clamp(3.5rem, 7vw, 5rem);
+      padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+    }
+
+    .footer h2 {
+      color: var(--hero-teal);
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      margin-bottom: 0.85rem;
+    }
+
+    .footer p {
+      color: var(--hero-muted);
+      font-size: 1.05rem;
+      max-width: 56ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .footer-bottom {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--hero-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--hero-muted);
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <script>
+    /* =====================================================================
+       1. SETTINGS — EDIT YOUR DETAILS HERE
+       Every button, link, and heading updates automatically from this block.
+       Leave CV_URL or PHOTO empty ("") to hide them cleanly.
+       ===================================================================== */
+    const SETTINGS = {
+      NAME: "Prabhav Gupta",
+      HEADLINE: "Global Rewards & Executive Compensation",
+      EMAIL: "prabhav30@gmail.com",
+      LINKEDIN_URL: "https://www.linkedin.com/feed/",
+      CV_URL: "",          // Empty hides the "Download CV" button
+      PHOTO: "",           // Empty hides the photo; add a path or data-URI to show
+      SHOW_PHONE: false,   // Kept false for privacy
+      LANGUAGE: "en"       // English only
+    };
+
+    /* =====================================================================
+       2. PERSPECTIVES (ARTICLES & NOTES)
+       To add a new piece, copy one object below and fill in:
+       - id: plain slug for LinkedIn sharing (e.g. "equity-tax" -> #perspectives-equity-tax)
+       - title: article headline
+       - date: display date (e.g. "December 2026")
+       - tags: 1 to 3 short topic tags
+       - summary: 1 to 2 sentences shown on the card
+       - url: optional PDF or external link (if set, shows "Read the original")
+       - body: article text in simple Markdown (## Heading, - list, > quote)
+       ===================================================================== */
+    const PERSPECTIVES = [
+      {
+        id: "placeholder-one",
+        title: "Your first article goes here",
+        date: "Coming soon",
+        tags: ["Placeholder", "Executive Pay"],
+        summary: "This is a placeholder card. Replace this entry in the PERSPECTIVES array at the top of the HTML file with your own writing, notes, or a PDF link.",
+        url: "",
+        body: `This is the in-page reading view. It uses a comfortable 65-character column, larger body text, and generous line spacing so long-form pieces are easy to read.
+
+## How to replace this placeholder
+
+- Open \`index.html\` in any text editor.
+- Find the \`PERSPECTIVES\` array near the top of the file.
+- Update \`title\`, \`date\`, \`tags\`, \`summary\`, and \`body\` with your own text.
+- If your piece is a hosted PDF instead of text, add its link to the \`url\` field and the card will display a “Read the original” link.
+
+> Use the \`id\` field to create a stable link you can share directly on LinkedIn, such as \`#perspectives-placeholder-one\`.`
+      },
+      {
+        id: "placeholder-two",
+        title: "Your second article goes here",
+        date: "Coming soon",
+        tags: ["Placeholder", "Global Rewards"],
+        summary: "A second placeholder card so the section layout is balanced. Copy an object inside PERSPECTIVES whenever you want to publish a new piece.",
+        url: "",
+        body: `When you add your own pieces, keep your exact wording in the \`body\` field. The built-in reader automatically formats paragraphs, \`##\` headings, \`-\` bullet lists, and \`>\` blockquotes.
+
+Press Escape or click “Back to all pieces” above to return to the main page.`
+      }
+    ];
+  </script>
+
+  <!-- HERO (Always Black) -->
+  <header class="hero">
+    <div class="container">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#" class="nav-brand" data-bind="name">Prabhav Gupta</a>
+        <ul class="nav-links">
+          <li><a href="#results">Results</a></li>
+          <li><a href="#work">Selected Work</a></li>
+          <li><a href="#perspectives">Perspectives</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <img class="hero-photo" id="hero-photo" alt="Portrait of Prabhav Gupta" hidden>
+          <p class="hero-eyebrow">Basel, Switzerland</p>
+          <h1 data-bind="name">Prabhav Gupta</h1>
+          <p class="hero-headline" data-bind="headline">Global Rewards &amp; Executive Compensation</p>
+          <p class="hero-bio">
+            I design job architectures, equity programs, and compensation systems that hold up across borders and regulatory scrutiny. Currently leading global rewards at Idorsia Pharmaceuticals after six years at Citibank across South Asia.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" data-bind-href="email" href="mailto:prabhav30@gmail.com">Email me</a>
+            <a class="btn btn-secondary" data-bind-href="linkedin" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn-secondary" data-bind-href="cv" id="btn-cv" href="" hidden>Download CV</a>
+          </div>
+        </div>
+
+        <!-- Memorable Element: Animated Pay Range Bars -->
+        <div class="pay-ranges" aria-hidden="true">
+          <div class="pay-ranges-label">
+            <span>Architecture Bands</span>
+            <span class="pay-ranges-legend">Midpoint</span>
+          </div>
+          <div class="range-row">
+            <div class="range-meta"><span>Executive</span><span>P25 – P75</span></div>
+            <div class="range-track">
+              <div class="range-bar" style="--bar-start: 38%; --bar-width: 58%; --bar-delay: 80ms;">
+                <span class="range-mid"></span>
+              </div>
+            </div>
+          </div>
+          <div class="range-row">
+            <div class="range-meta"><span>Director</span><span>P25 – P75</span></div>
+            <div class="range-track">
+              <div class="range-bar" style="--bar-start: 28%; --bar-width: 52%; --bar-delay: 180ms;">
+                <span class="range-mid"></span>
+              </div>
+            </div>
+          </div>
+          <div class="range-row">
+            <div class="range-meta"><span>Principal Specialist</span><span>P25 – P75</span></div>
+            <div class="range-track">
+              <div class="range-bar" style="--bar-start: 22%; --bar-width: 48%; --bar-delay: 280ms;">
+                <span class="range-mid"></span>
+              </div>
+            </div>
+          </div>
+          <div class="range-row">
+            <div class="range-meta"><span>Manager</span><span>P25 – P75</span></div>
+            <div class="range-track">
+              <div class="range-bar" style="--bar-start: 12%; --bar-width: 44%; --bar-delay: 380ms;">
+                <span class="range-mid"></span>
+              </div>
+            </div>
+          </div>
+          <div class="range-row">
+            <div class="range-meta"><span>Professional</span><span>P25 – P75</span></div>
+            <div class="range-track">
+              <div class="range-bar" style="--bar-start: 4%; --bar-width: 38%; --bar-delay: 480ms;">
+                <span class="range-mid"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. RESULTS AT A GLANCE -->
+    <section class="section" id="results" aria-labelledby="results-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="results-heading">Results at a glance</h2>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">700+</div>
+            <div class="stat-label">Positions re-architected across specialist and managerial tracks</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">1,500+</div>
+            <div class="stat-label">Equity accounts migrated with zero post-launch defects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">17,000+</div>
+            <div class="stat-label">Employees covered in one year-end pay exercise</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Continents supported across global rewards and mobility</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SELECTED WORK -->
+    <section class="section" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="work-heading">Selected work</h2>
+          <p>Four representative mandates framed by challenge, action, and outcome.</p>
+        </div>
+
+        <div class="work-list">
+          <article class="work-row">
+            <h3 class="work-title">Job architecture redesign with Mercer</h3>
+            <div class="car-grid">
+              <div class="car-col">
+                <div class="car-label">Challenge</div>
+                <p>Legacy grades lacked clear progression paths for deep technical talent and created inconsistent managerial levelling across functions.</p>
+              </div>
+              <div class="car-col">
+                <div class="car-label">Action</div>
+                <p>Partnered with Mercer to redesign the framework, introduce dedicated specialist grades, and remap managerial classifications against external benchmarks.</p>
+              </div>
+              <div class="car-col">
+                <div class="car-label">Result</div>
+                <p>700+ positions re-architected into a coherent, transparent career and pay structure supporting global talent decisions.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-row">
+            <h3 class="work-title">Global equity platform migration</h3>
+            <div class="car-grid">
+              <div class="car-col">
+                <div class="car-label">Challenge</div>
+                <p>Moving active long-term incentive plans—RSUs, PSUs, and options—onto a new platform without disrupting participant access or vesting schedules.</p>
+              </div>
+              <div class="car-col">
+                <div class="car-label">Action</div>
+                <p>Led end-to-end data reconciliation, parallel testing, stakeholder readiness, and launch communications across eligible jurisdictions.</p>
+              </div>
+              <div class="car-col">
+                <div class="car-label">Result</div>
+                <p>1,500+ equity accounts migrated with zero post-launch defects and 100% day-one adoption.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-row">
+            <h3 class="work-title">Compensation cycle automation in SAP SuccessFactors</h3>
+            <div class="car-grid">
+              <div class="car-col">
+                <div class="car-label">Challenge</div>
+                <p>Multi-entity compensation reviews relied on manual spreadsheets, creating reconciliation bottlenecks and version-control risk.</p>
+              </div>
+              <div class="car-col">
+                <div class="car-label">Action</div>
+                <p>Configured and deployed an automated compensation workflow in SAP SuccessFactors spanning 10 affiliate entities.</p>
+              </div>
+              <div class="car-col">
+                <div class="car-label">Result</div>
+                <p>Eliminated manual intervention across the cycle, improving data integrity and turnaround time for HR and finance leaders.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-row">
+            <h3 class="work-title">Crisis pay relief in Sri Lanka at Citibank</h3>
+            <div class="car-grid">
+              <div class="car-col">
+                <div class="car-label">Challenge</div>
+                <p>Severe macroeconomic volatility and currency depreciation required an urgent, equitable response to protect employee purchasing power.</p>
+              </div>
+              <div class="car-col">
+                <div class="car-label">Action</div>
+                <p>Designed, modelled, and executed a targeted crisis relief compensation intervention in coordination with regional leadership.</p>
+              </div>
+              <div class="car-col">
+                <div class="car-label">Result</div>
+                <p>Delivered a USD 1M relief package that stabilized workforce morale and retention during an acute economic downturn.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PERSPECTIVES -->
+    <section class="section" id="perspectives" aria-labelledby="perspectives-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="perspectives-heading">Perspectives</h2>
+          <p>Notes and essays on executive pay, equity design, and rewards operations.</p>
+        </div>
+
+        <div class="perspectives-grid" id="perspectives-grid">
+          <!-- Rendered by JavaScript from PERSPECTIVES array -->
+        </div>
+
+        <div class="topics-note">
+          <strong>Upcoming topics from my background:</strong> Swiss executive pay governance, cross-border equity tax, and lessons from a job architecture overhaul.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXPERIENCE -->
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="experience-heading">Experience</h2>
+        </div>
+
+        <div>
+          <article class="exp-item">
+            <div>
+              <div class="exp-dates">Dec 2023 – Present</div>
+              <div class="exp-location">Basel, Switzerland</div>
+            </div>
+            <div>
+              <h3 class="exp-role">Global Rewards Manager</h3>
+              <div class="exp-company">Idorsia Pharmaceuticals</div>
+              <ul class="exp-bullets">
+                <li>Lead global rewards initiatives across job architecture, executive compensation, STI/LTI equity plans, and benefits governance.</li>
+                <li>Spearheaded the Mercer-partnered job architecture redesign covering 700+ positions and introducing specialist career grades.</li>
+                <li>Delivered the global equity platform migration for 1,500+ accounts and automated compensation cycles in SAP SuccessFactors across 10 affiliate entities.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <div>
+              <div class="exp-dates">Jun 2017 – Aug 2023</div>
+              <div class="exp-location">South Asia</div>
+            </div>
+            <div>
+              <h3 class="exp-role">Assistant Vice President</h3>
+              <div class="exp-company">Citibank</div>
+              <ul class="exp-bullets">
+                <li>Managed regional compensation and rewards delivery, including a year-end pay exercise covering 17,000+ employees.</li>
+                <li>Designed and executed a USD 1M crisis pay relief package in Sri Lanka to mitigate acute economic volatility.</li>
+                <li>Supported pay analytics, market benchmarking, vendor coordination, and multi-country rewards governance across South Asia.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXPERTISE & CREDENTIALS -->
+    <section class="section" id="expertise" aria-labelledby="expertise-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="expertise-heading">Expertise and credentials</h2>
+        </div>
+
+        <div class="chips" aria-label="Areas of expertise">
+          <span class="chip">Executive compensation</span>
+          <span class="chip">STI/LTI and equity</span>
+          <span class="chip">Pay architecture</span>
+          <span class="chip">Job levelling</span>
+          <span class="chip">Benefits and vendors</span>
+          <span class="chip">Process automation</span>
+          <span class="chip">Rewards analytics</span>
+          <span class="chip">SuccessFactors</span>
+          <span class="chip">Workday</span>
+        </div>
+
+        <div class="cred-grid">
+          <div class="cred-block">
+            <h3>Education</h3>
+            <ul class="cred-list">
+              <li>
+                <strong>MA, HR Management &amp; Labor Relations</strong>
+                <span class="cred-sub">TISS Mumbai</span>
+              </li>
+              <li>
+                <strong>B.Tech, Mechanical Engineering</strong>
+                <span class="cred-sub">JSS Academy</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="cred-block">
+            <h3>Certifications</h3>
+            <ul class="cred-list">
+              <li>
+                <strong>eCornell Certifications</strong>
+                <span class="cred-sub">Executive &amp; rewards-focused coursework</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="cred-block">
+            <h3>Languages</h3>
+            <ul class="cred-list">
+              <li><strong>English</strong> <span class="cred-sub">Native</span></li>
+              <li><strong>Hindi</strong> <span class="cred-sub">Native</span></li>
+              <li><strong>French</strong> <span class="cred-sub">B2</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. CONTACT FOOTER (Always Black) -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <h2>Let’s talk</h2>
+      <p>
+        Open to conversations on executive compensation, global rewards strategy, job architecture, and equity program design.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" data-bind-href="email" href="mailto:prabhav30@gmail.com">Email me</a>
+        <a class="btn btn-secondary" data-bind-href="linkedin" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> <span data-bind="name">Prabhav Gupta</span></span>
+        <span>Basel, Switzerland</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- IN-PAGE READING VIEW MODAL -->
+  <div class="reader-overlay" id="reader-overlay" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+    <div class="reader-inner">
+      <button type="button" class="reader-back" id="reader-close">&larr; Back to all pieces</button>
+      <article>
+        <h2 class="reader-title" id="reader-title"></h2>
+        <div class="reader-meta" id="reader-meta"></div>
+        <div class="reader-body" id="reader-body"></div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Apply SETTINGS across the page
+      document.querySelectorAll('[data-bind="name"]').forEach(el => {
+        el.textContent = SETTINGS.NAME;
+      });
+      document.querySelectorAll('[data-bind="headline"]').forEach(el => {
+        el.textContent = SETTINGS.HEADLINE;
+      });
+      document.querySelectorAll('[data-bind-href="email"]').forEach(el => {
+        el.href = `mailto:${SETTINGS.EMAIL}`;
+      });
+      document.querySelectorAll('[data-bind-href="linkedin"]').forEach(el => {
+        el.href = SETTINGS.LINKEDIN_URL;
+      });
+
+      const cvBtn = document.getElementById('btn-cv');
+      if (SETTINGS.CV_URL && SETTINGS.CV_URL.trim() !== '') {
+        cvBtn.href = SETTINGS.CV_URL;
+        cvBtn.hidden = false;
+      } else {
+        cvBtn.hidden = true;
+      }
+
+      const photoEl = document.getElementById('hero-photo');
+      if (SETTINGS.PHOTO && SETTINGS.PHOTO.trim() !== '') {
+        photoEl.src = SETTINGS.PHOTO;
+        photoEl.alt = `Portrait of ${SETTINGS.NAME}`;
+        photoEl.hidden = false;
+      } else {
+        photoEl.hidden = true;
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // 2. Simple Markdown Renderer (headings, lists, blockquotes, paragraphs, inline code)
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function formatInline(text) {
+        return escapeHtml(text)
+          .replace(/`([^`]+)`/g, '<code>$1</code>')
+          .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      }
+
+      function renderMarkdown(md) {
+        const lines = (md || '').trim().split(/\r?\n/);
+        const html = [];
+        let inUl = false;
+        let inOl = false;
+
+        function closeLists() {
+          if (inUl) { html.push('</ul>'); inUl = false; }
+          if (inOl) { html.push('</ol>'); inOl = false; }
+        }
+
+        for (let raw of lines) {
+          const line = raw.trim();
+          if (!line) {
+            closeLists();
+            continue;
+          }
+          if (line.startsWith('### ')) {
+            closeLists();
+            html.push(`<h3>${formatInline(line.slice(4))}</h3>`);
+          } else if (line.startsWith('## ')) {
+            closeLists();
+            html.push(`<h2>${formatInline(line.slice(3))}</h2>`);
+          } else if (line.startsWith('> ')) {
+            closeLists();
+            html.push(`<blockquote><p>${formatInline(line.slice(2))}</p></blockquote>`);
+          } else if (line.startsWith('- ') || line.startsWith('* ')) {
+            if (inOl) { html.push('</ol>'); inOl = false; }
+            if (!inUl) { html.push('<ul>'); inUl = true; }
+            html.push(`<li>${formatInline(line.slice(2))}</li>`);
+          } else if (/^\d+\.\s+/.test(line)) {
+            if (inUl) { html.push('</ul>'); inUl = false; }
+            if (!inOl) { html.push('<ol>'); inOl = true; }
+            html.push(`<li>${formatInline(line.replace(/^\d+\.\s+/, ''))}</li>`);
+          } else {
+            closeLists();
+            html.push(`<p>${formatInline(line)}</p>`);
+          }
+        }
+        closeLists();
+        return html.join('\n');
+      }
+
+      function estimateReadingTime(text) {
+        const words = (text || '').trim().split(/\s+/).filter(Boolean).length;
+        const mins = Math.max(1, Math.round(words / 200));
+        return `${mins} min read`;
+      }
+
+      // 3. Render Perspectives Cards
+      const grid = document.getElementById('perspectives-grid');
+      PERSPECTIVES.forEach(piece => {
+        const card = document.createElement('article');
+        card.className = 'article-card';
+        card.id = `perspectives-${piece.id}`;
+
+        const hasExternal = piece.url && piece.url.trim() !== '';
+        const readTime = hasExternal ? 'External link' : estimateReadingTime(piece.body);
+        const tagsHtml = (piece.tags || [])
+          .slice(0, 3)
+          .map(t => `<span class="tag">${escapeHtml(t)}</span>`)
+          .join('');
+
+        const actionHtml = hasExternal
+          ? `<a class="card-action" href="${escapeHtml(piece.url)}" target="_blank" rel="noopener noreferrer">Read the original &rarr;</a>`
+          : `<button type="button" class="card-action" data-open-id="${escapeHtml(piece.id)}">Read piece &rarr;</button>`;
+
+        card.innerHTML = `
+          <div>
+            <div class="article-meta">
+              <span>${escapeHtml(piece.date)}</span>
+              <span>&middot;</span>
+              <span>${escapeHtml(readTime)}</span>
+            </div>
+            <h3>${escapeHtml(piece.title)}</h3>
+            <p>${escapeHtml(piece.summary)}</p>
+          </div>
+          <div class="article-footer">
+            <div class="tag-list">${tagsHtml}</div>
+            ${actionHtml}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // 4. Accessible Reading View Modal + Hash Routing
+      const overlay = document.getElementById('reader-overlay');
+      const closeBtn = document.getElementById('reader-close');
+      const readerTitle = document.getElementById('reader-title');
+      const readerMeta = document.getElementById('reader-meta');
+      const readerBody = document.getElementById('reader-body');
+      let lastFocused = null;
+
+      function openPiece(id, updateHash = true) {
+        const piece = PERSPECTIVES.find(p => p.id === id);
+        if (!piece || (piece.url && piece.url.trim() !== '')) return;
+
+        lastFocused = document.activeElement;
+        readerTitle.textContent = piece.title;
+        readerMeta.innerHTML = `
+          <span>${escapeHtml(piece.date)}</span>
+          <span>&middot;</span>
+          <span>${escapeHtml(estimateReadingTime(piece.body))}</span>
+          <span>&middot;</span>
+          <span>${(piece.tags || []).map(escapeHtml).join(', ')}</span>
+        `;
+        readerBody.innerHTML = renderMarkdown(piece.body);
+        overlay.hidden = false;
+        overlay.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+
+        if (updateHash) {
+          history.replaceState(null, '', `#perspectives-${piece.id}`);
+        }
+      }
+
+      function closeReader() {
+        if (overlay.hidden) return;
+        overlay.hidden = true;
+        document.body.style.overflow = '';
+        history.replaceState(null, '', '#perspectives');
+        if (lastFocused) lastFocused.focus();
+      }
+
+      grid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-open-id]');
+        if (btn) openPiece(btn.getAttribute('data-open-id'));
+      });
+
+      closeBtn.addEventListener('click', closeReader);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !overlay.hidden) {
+          closeReader();
+        }
+      });
+
+      // Deep link support for #perspectives-<id>
+      function checkHash() {
+        const hash = window.location.hash;
+        if (hash.startsWith('#perspectives-')) {
+          const id = hash.replace('#perspectives-', '');
+          openPiece(id, false);
+        }
+      }
+      window.addEventListener('hashchange', checkHash);
+      checkHash();
+    })();
+  </script>
+</body>
+</html>
